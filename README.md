@@ -335,3 +335,15 @@ To rerun one stage: `--only <stage> --force`. To reproduce the full loop above a
 - Provenance: extracted from the development repo on 2026-12-11. `select_subset` in `resample.py` reimplements the
   post-processing of [Gandagorn/mostlyai_flat](https://github.com/Gandagorn/mostlyai_flat) (MIT). Data:
   [mostly-ai/the-prize-eval](https://github.com/mostly-ai/the-prize-eval).
+
+## License
+
+The code and docs in this repo are under the [MIT License](LICENSE). Third-party parts keep their own terms:
+
+- **TabPFN-4** runs only through Prior Labs' hosted API, via `tabpfn-client` (Apache-2.0). Its use falls under
+  [Prior Labs](https://priorlabs.ai)' API terms, not this license. TabPFN-4 weights are not released; earlier TabPFN
+  weights (2.5 to 3.5) are under non-commercial licenses, so check the terms before any commercial or production use.
+- **Autofit** ([PriorLabs/autofit](https://github.com/PriorLabs/autofit)) is installed as a tool, not included here.
+- **Data** ([mostly-ai/the-prize-eval](https://github.com/mostly-ai/the-prize-eval)) is fetched at run time, not
+  included here.
+- `select_subset` reimplements [Gandagorn/mostlyai_flat](https://github.com/Gandagorn/mostlyai_flat) (MIT).

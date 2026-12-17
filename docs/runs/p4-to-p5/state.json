@@ -1,0 +1,30 @@
+{
+ "done": [
+  "prep",
+  "adversary",
+  "defend",
+  "gate",
+  "compare"
+ ],
+ "sessions": {
+  "fidelity": "66f3f9",
+  "drift": "4385b7"
+ },
+ "autofit": {
+  "fidelity": {
+   "session": "66f3f9",
+   "baseline": 0.7863307500000001,
+   "best": 0.80267475,
+   "best_experiment": "eta_john_only",
+   "best_description": "024 with eta^2 only for john (7 columns); ablation: alice-only eta (028) did not help, test whether john carries the eta gain"
+  },
+  "drift": {
+   "session": "4385b7",
+   "baseline": 0.509296125,
+   "best": 0.515523875,
+   "best_experiment": "portfolio_combo",
+   "best_description": "Portfolio: combination of the probes that beat the baseline (portfolio_preprocess + portfolio_autocat)."
+  }
+ },
+ "gate_passed": true
+}

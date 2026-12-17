@@ -1,0 +1,28 @@
+{
+ "done": [
+  "prep",
+  "adversary",
+  "judge"
+ ],
+ "sessions": {
+  "fidelity": "04cc68",
+  "drift": "5afa4c"
+ },
+ "autofit": {
+  "fidelity": {
+   "session": "04cc68",
+   "baseline": 0.7863,
+   "best": 0.7918,
+   "best_experiment": "positional_diffs",
+   "best_description": "per-position step changes t(i+1)-t(i) for the 7 numeric columns"
+  },
+  "drift": {
+   "session": "5afa4c",
+   "baseline": 0.5093,
+   "best": 0.5166,
+   "best_experiment": "record_consistency",
+   "best_description": "within-row outlier and consistency features; Autofit: within noise (SE ~0.009), no drift"
+  }
+ },
+ "gate_passed": true
+}

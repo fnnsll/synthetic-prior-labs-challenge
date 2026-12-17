@@ -1,0 +1,54 @@
+
+Mean of empty slice
+
+
+Mean of empty slice
+
+{'arm': 'control', 'seed': 42, 'msl': 9, 'auc': np.float64(0.99179125), 'accuracy': 0.88434, 'dcr_share': 0.509, 'nndr_ratio': 3.3521981365717055, 'privacy_ok': True}
+
+Mean of empty slice
+
+
+Mean of empty slice
+
+{'arm': 'control', 'seed': 7, 'msl': 9, 'auc': np.float64(0.9925085), 'accuracy': 0.8835409, 'dcr_share': 0.513, 'nndr_ratio': 0.4687289596583755, 'privacy_ok': False}
+
+Mean of empty slice
+
+
+Mean of empty slice
+
+{'arm': 'control', 'seed': 11, 'msl': 9, 'auc': np.float64(0.99320375), 'accuracy': 0.8797592, 'dcr_share': 0.515, 'nndr_ratio': 1.0322635006714902, 'privacy_ok': True}
+
+Mean of empty slice
+
+
+Mean of empty slice
+
+{'arm': 'steered', 'seed': 42, 'msl': 9, 'auc': np.float64(0.99448825), 'accuracy': 0.8834981, 'dcr_share': 0.508, 'nndr_ratio': 0.4995748067351066, 'privacy_ok': False}
+
+Mean of empty slice
+
+
+Mean of empty slice
+
+{'arm': 'steered', 'seed': 7, 'msl': 9, 'auc': np.float64(0.994391), 'accuracy': 0.8834941, 'dcr_share': 0.515, 'nndr_ratio': 1.4147678391145888, 'privacy_ok': True}
+
+Mean of empty slice
+
+
+Mean of empty slice
+
+{'arm': 'steered', 'seed': 11, 'msl': 9, 'auc': np.float64(0.99449975), 'accuracy': 0.8814693, 'dcr_share': 0.504, 'nndr_ratio': 1.4633907153509318, 'privacy_ok': True}
+## Steering validation — `steering.toml` (period 2, train-only split, fit 2000 / val 2000 groups, core post {'pool_mult': 8, 'dedup': False, 'sep_weight': 0.0, 'iterations': 500, 'ref_frac': 0.5, 'target_share': 0.45}, judge + 11 referee features)
+
+```
+            auc  auc_sd  accuracy  dcr_share  nndr_ratio  privacy_pass
+arm                                                                   
+control  0.9925  0.0007    0.8825     0.5123      1.0323        0.6667
+steered  0.9945  0.0001    0.8828     0.5090      1.4148        0.6667
+```
+
+- ✅ steered privacy pass rate 0.67 >= 0.67
+- ❌ AUC gain (control - steered) -0.0020 > 0.0000
+exit=1

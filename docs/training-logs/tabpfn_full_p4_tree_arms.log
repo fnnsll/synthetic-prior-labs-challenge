@@ -1,0 +1,2 @@
+{'arm': 'tabpfn[none] steering=none', 'seed': 42, 'auc': np.float64(0.994299875), 'accuracy': 0.9089776, 'dcr_share': 0.5, 'nndr_ratio': 1.3780010870381436, 'privacy_ok': True, 'tabpfn': np.float64(0.9997701875)}
+{'arm': 'tabpfn[none] steering=day3/steering_base_p3.toml', 'seed': 42, 'auc': np.float64(0.9372100625), 'accuracy': 0.9047803, 'dcr_share': 0.503, 'nndr_ratio': 1.1759441433790216, 'privacy_ok': True, 'tabpfn': np.float64(0.9968083750000001)}

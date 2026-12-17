@@ -1,0 +1,2 @@
+day3/disc_control_3.csv: is_real AUC = 0.9997  (n=4000)
+day3/disc_control_3_steer.csv: is_real AUC = 0.9934  (n=4000)

@@ -1,0 +1,1 @@
+  given[c] = _draw_full(self.tabpfn_models_[c].predict(X, output_type="full"), rng)

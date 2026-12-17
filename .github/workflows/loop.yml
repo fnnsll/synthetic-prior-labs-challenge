@@ -1,0 +1,65 @@
+# The whole adversarial loop for one period, standalone (docs/process.md §4):
+#   prep -> adversary (Autofit) -> defend (Claude Code) -> gate -> compare -> PR (human merge = approval)
+# Secrets: TABPFN_TOKEN (TabPFN API), ANTHROPIC_API_KEY (Claude: the Autofit agent and the defender).
+# Cost per TabPFN-engine period: ~6M TabPFN tokens (5M/day per key on the free tier) + Claude API usage.
+name: steering-loop
+
+on:
+  workflow_dispatch:
+    inputs:
+      period: { description: "period K (2-5)", default: "5" }
+      gate_seeds: { description: "gate synth seeds", default: "42" }
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      K: ${{ inputs.period }}
+      TABPFN_TOKEN: ${{ secrets.TABPFN_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Agents (Claude Code for the defender; Autofit runs its agent on Claude Code too)
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          uv tool install --exclude-newer 2026-12-08 "git+https://github.com/PriorLabs/autofit#subdirectory=plugins/autofit"
+          autofit doctor || true   # reports a missing claude.ai login; the API key is used instead
+      - name: Data (public MOSTLY AI Prize file)
+        run: |
+          uv run python scripts/ingest_prize_eval.py
+          mkdir -p csv && zcat csv/prize/stage1/sequential-training.csv.gz > csv/sequential-training.csv
+      - name: Loop (prep, adversary, defend, gate, compare)
+        run: |
+          .venv/bin/python scripts/day3_loop.py "$K" --gate-seeds "${{ inputs.gate_seeds }}"
+          cat "day3/loop/p$K/comparison.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open the PR (body = defender's pr.md + gate result)
+        run: |
+          git config user.name "steering-loop[bot]"
+          git config user.email "steering-loop@users.noreply.github.com"
+          git switch -c "steer/p$K-$GITHUB_RUN_ID"
+          git add steering.toml src tests docs/day3-decisions.md
+          if git diff --cached --quiet; then echo "defender made no change"; exit 0; fi
+          git commit -m "steer/p$K: defender response to period $K findings"
+          git push -u origin HEAD
+          cat "day3/loop/p$K/pr.md" "day3/loop/p$K/gate.md" "day3/loop/p$K/comparison.md" > pr_body.md
+          gh pr create --title "steer/p$K: defender response to period $K findings" --body-file pr_body.md
+      - name: Keep the period's outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: period-${{ inputs.period }}
+          path: |
+            day3/loop/p${{ inputs.period }}/
+            !day3/loop/p${{ inputs.period }}/bare/
+            !day3/loop/p${{ inputs.period }}/merged/
+            !day3/loop/p${{ inputs.period }}/pr/

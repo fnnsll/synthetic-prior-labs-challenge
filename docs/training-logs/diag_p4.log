@@ -1,0 +1,24 @@
+
+steering.toml: top 15 statistics by real-vs-synthetic AUC (floor ~0.52)
+                   stat   real  synth   auc
+ref__dcorr__james__mike -0.240 -0.078 0.607
+ref__dcorr__lucas__mike -0.225 -0.069 0.603
+  ref__eta__lucas__john  0.463  0.559 0.589
+ ref__corr__james__mike -0.297 -0.143 0.586
+ ref__corr__james__mary  0.306  0.182 0.580
+   ref__eta__mike__john  0.430  0.510 0.572
+ref__dcorr__david__mike  0.188  0.075 0.571
+ ref__eta__lucas__emily  0.163  0.224 0.567
+ref__dcorr__david__mary -0.265 -0.168 0.566
+ ref__corr__david__mary -0.289 -0.189 0.564
+ ref__eta__lucas__alice  0.237  0.315 0.562
+  ref__eta__mary__emily  0.128  0.163 0.557
+ ref__corr__jacob__mary  0.730  0.483 0.557
+ref__dcorr__james__mary  0.260  0.185 0.555
+ref__dcorr__jacob__mary  0.615  0.345 0.551
+step autocorrelation, train-only split (period 4, fit 4000 / val 4000 groups, synth seed 42)
+          arm   col  lag1   lag2   lag3   lag4
+     real val james 0.163 -0.341 -0.509 -0.306
+     real val david 0.080 -0.315 -0.420 -0.275
+steering.toml james 0.146 -0.293 -0.441 -0.069
+steering.toml david 0.085 -0.271 -0.381 -0.083

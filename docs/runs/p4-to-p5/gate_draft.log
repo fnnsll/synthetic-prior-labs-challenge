@@ -1,0 +1,60 @@
+<repo>/src/nogan_synth/steer/referee_features.py:116: RuntimeWarning: Mean of empty slice
+  return _per_group(df, lambda g: float(np.nanmean(np.abs(
+<repo>/src/nogan_synth/steer/referee_features.py:116: RuntimeWarning: Mean of empty slice
+  return _per_group(df, lambda g: float(np.nanmean(np.abs(
+Traceback (most recent call last):
+  File "<sandbox>/scripts/steering_validate.py", line 231, in <module>
+    main()
+  File "<sandbox>/scripts/steering_validate.py", line 165, in main
+    syn, msl, used = cached_synth(hist_cfg, period, ss, fit, len(val_ids), history=hist, targets=targets,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/scripts/steering_validate.py", line 109, in cached_synth
+    syn, msl, used = prep.synth(fit, n, seed, **kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/scripts/day3_prep.py", line 172, in synth
+    pool = s.sample(round(post["pool_mult"] * n_groups))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/src/nogan_synth/tabpfn_seq.py", line 136, in sample
+    codes[active, j] = _draw(model, X, rng, prior)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/src/nogan_synth/tabpfn_seq.py", line 36, in _draw
+    p = np.asarray(model.predict_proba(X), float)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/estimator.py", line 1420, in predict_proba
+    return self._predict(X, output_type="probas")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/estimator.py", line 1746, in _predict
+    results = self._send_predict(X, output_type, task_config, chunks)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/estimator.py", line 497, in _send_predict
+    result = self._predict_holding(
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/estimator.py", line 466, in _predict_holding
+    output = request(accepted)
+             ^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/estimator.py", line 499, in <lambda>
+    lambda on_accepted: InferenceClient.predict(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/service_wrapper.py", line 526, in predict
+    return ServiceClient.predict(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/client.py", line 1916, in predict
+    started = cls._start_predict(
+              ^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/client.py", line 2062, in _start_predict
+    resp = cls._sync_predict(
+           ^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/client.py", line 2093, in _sync_predict
+    return cls._predict(
+           ^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/backoff/_sync.py", line 105, in retry
+    ret = target(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/client.py", line 2677, in _predict
+    resp = cls._validate_response(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/client.py", line 2987, in _validate_response
+    ServiceClient._raise_http_error(response, method_name, body, message)
+  File "<sandbox>/.venv/lib/python3.12/site-packages/tabpfn_client/client.py", line 2873, in _raise_http_error
+    raise RuntimeError(error_message)
+RuntimeError: Fail to call predict: [HTTP 429] Daily usage limit reached. Your daily limit is 5000000 tokens. Resets at 2026-12-15 00:00:00 UTC. To learn more or request an increase: https://platform.priorlabs.ai/account/usage. Report trace ID: 4af5cf0e380641a496869e1bf7ef05d6.

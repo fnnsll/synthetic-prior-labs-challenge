@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+# data: public MOSTLY AI Prize files, fetched by scripts/ingest_prize_eval.py, never committed
+csv/
+# generated run outputs (group-level synthetic/holdout tables)
+day3/**/*.csv
+!day3/loop/*/judge*.csv
+!day3/loop/*/compare.csv
+day3/loop/*/bare/
+day3/loop/*/merged/
+day3/loop/*/steered/
+day3/loop/*/pr/
+day3/loop/*/day4_tree/
+day3/loop/*/autofit-live-*.html
+*-report.html
+day3/cache/
+# local PR simulations (scripts/simulate_pr.py)
+sim/
+!docs/runs/**/autofit-report-*.html
+!docs/runs/**/compare.csv
+!day3/loop/*/autofit-report-*.html

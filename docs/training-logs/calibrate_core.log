@@ -1,0 +1,58 @@
+{'period': 1, 'frac': 0.0006, 'msl': 9, 'synth_seed': 42, 'qa_seed': 42, 'proxy_auc': np.float64(0.9533042500000001), 'accuracy': 0.8962583, 'dcr_share': 0.525, 'nndr_ratio': 0.8192510923423325, 'passes': True}
+{'period': 1, 'frac': 0.0006, 'msl': 9, 'synth_seed': 42, 'qa_seed': 1, 'proxy_auc': np.float64(0.9533042500000001), 'accuracy': 0.8974345, 'dcr_share': 0.526, 'nndr_ratio': 0.8351630991489396, 'passes': True}
+{'period': 1, 'frac': 0.0006, 'msl': 9, 'synth_seed': 7, 'qa_seed': 42, 'proxy_auc': np.float64(0.9513897500000001), 'accuracy': 0.8987302, 'dcr_share': 0.522, 'nndr_ratio': 1.1988692753512247, 'passes': False}
+{'period': 1, 'frac': 0.0006, 'msl': 9, 'synth_seed': 7, 'qa_seed': 1, 'proxy_auc': np.float64(0.9513897500000001), 'accuracy': 0.8968889, 'dcr_share': 0.52, 'nndr_ratio': 0.7849924522625431, 'passes': True}
+{'period': 1, 'frac': 0.0006, 'msl': 9, 'synth_seed': 11, 'qa_seed': 42, 'proxy_auc': np.float64(0.9502927500000001), 'accuracy': 0.8966202, 'dcr_share': 0.518, 'nndr_ratio': 0.4779456888108364, 'passes': False}
+{'period': 1, 'frac': 0.0006, 'msl': 9, 'synth_seed': 11, 'qa_seed': 1, 'proxy_auc': np.float64(0.9502927500000001), 'accuracy': 0.9002426, 'dcr_share': 0.521, 'nndr_ratio': 1.1606823786778995, 'passes': False}
+{'period': 1, 'frac': 0.0009, 'msl': 14, 'synth_seed': 42, 'qa_seed': 42, 'proxy_auc': np.float64(0.9563645000000001), 'accuracy': 0.896467, 'dcr_share': 0.522, 'nndr_ratio': 1.1311053415861032, 'passes': False}
+{'period': 1, 'frac': 0.0009, 'msl': 14, 'synth_seed': 42, 'qa_seed': 1, 'proxy_auc': np.float64(0.9563645000000001), 'accuracy': 0.8971854, 'dcr_share': 0.526, 'nndr_ratio': 1.1404880533924786, 'passes': False}
+{'period': 1, 'frac': 0.0009, 'msl': 14, 'synth_seed': 7, 'qa_seed': 42, 'proxy_auc': np.float64(0.9579992500000001), 'accuracy': 0.8928794, 'dcr_share': 0.517, 'nndr_ratio': 0.43601292031272776, 'passes': False}
+{'period': 1, 'frac': 0.0009, 'msl': 14, 'synth_seed': 7, 'qa_seed': 1, 'proxy_auc': np.float64(0.9579992500000001), 'accuracy': 0.8947737, 'dcr_share': 0.518, 'nndr_ratio': 1.3724104124330083, 'passes': False}
+{'period': 1, 'frac': 0.0009, 'msl': 14, 'synth_seed': 11, 'qa_seed': 42, 'proxy_auc': np.float64(0.9584745), 'accuracy': 0.8968006, 'dcr_share': 0.527, 'nndr_ratio': 0.8698564749311263, 'passes': True}
+{'period': 1, 'frac': 0.0009, 'msl': 14, 'synth_seed': 11, 'qa_seed': 1, 'proxy_auc': np.float64(0.9584745), 'accuracy': 0.8955083, 'dcr_share': 0.528, 'nndr_ratio': 0.9335133354372128, 'passes': True}
+{'period': 1, 'frac': 0.0012, 'msl': 19, 'synth_seed': 42, 'qa_seed': 42, 'proxy_auc': np.float64(0.96786025), 'accuracy': 0.896325, 'dcr_share': 0.512, 'nndr_ratio': 0.9834829151314263, 'passes': True}
+{'period': 1, 'frac': 0.0012, 'msl': 19, 'synth_seed': 42, 'qa_seed': 1, 'proxy_auc': np.float64(0.96786025), 'accuracy': 0.8989473, 'dcr_share': 0.514, 'nndr_ratio': 0.6764718761763969, 'passes': False}
+{'period': 1, 'frac': 0.0012, 'msl': 19, 'synth_seed': 7, 'qa_seed': 42, 'proxy_auc': np.float64(0.9627212500000001), 'accuracy': 0.8967458, 'dcr_share': 0.518, 'nndr_ratio': 0.903616439742622, 'passes': True}
+{'period': 1, 'frac': 0.0012, 'msl': 19, 'synth_seed': 7, 'qa_seed': 1, 'proxy_auc': np.float64(0.9627212500000001), 'accuracy': 0.8951634, 'dcr_share': 0.523, 'nndr_ratio': 3.0617410869605015, 'passes': False}
+{'period': 1, 'frac': 0.0012, 'msl': 19, 'synth_seed': 11, 'qa_seed': 42, 'proxy_auc': np.float64(0.9628199999999999), 'accuracy': 0.8973173, 'dcr_share': 0.517, 'nndr_ratio': 0.9219022976701228, 'passes': True}
+{'period': 1, 'frac': 0.0012, 'msl': 19, 'synth_seed': 11, 'qa_seed': 1, 'proxy_auc': np.float64(0.9628199999999999), 'accuracy': 0.8981654, 'dcr_share': 0.516, 'nndr_ratio': 0.8877069761257957, 'passes': True}
+{'period': 1, 'frac': 0.0018, 'msl': 28, 'synth_seed': 42, 'qa_seed': 42, 'proxy_auc': np.float64(0.9690935), 'accuracy': 0.894697, 'dcr_share': 0.518, 'nndr_ratio': 0.5726519395545668, 'passes': False}
+{'period': 1, 'frac': 0.0018, 'msl': 28, 'synth_seed': 42, 'qa_seed': 1, 'proxy_auc': np.float64(0.9690935), 'accuracy': 0.8962091, 'dcr_share': 0.514, 'nndr_ratio': 0.9186172049866408, 'passes': True}
+{'period': 1, 'frac': 0.0018, 'msl': 28, 'synth_seed': 7, 'qa_seed': 42, 'proxy_auc': np.float64(0.9733585), 'accuracy': 0.8947451, 'dcr_share': 0.522, 'nndr_ratio': 0.39917160549789893, 'passes': False}
+{'period': 1, 'frac': 0.0018, 'msl': 28, 'synth_seed': 7, 'qa_seed': 1, 'proxy_auc': np.float64(0.9733585), 'accuracy': 0.8925911, 'dcr_share': 0.512, 'nndr_ratio': 0.8081318435876197, 'passes': True}
+{'period': 1, 'frac': 0.0018, 'msl': 28, 'synth_seed': 11, 'qa_seed': 42, 'proxy_auc': np.float64(0.9712620000000002), 'accuracy': 0.8927254, 'dcr_share': 0.518, 'nndr_ratio': 1.0507810740293646, 'passes': True}
+{'period': 1, 'frac': 0.0018, 'msl': 28, 'synth_seed': 11, 'qa_seed': 1, 'proxy_auc': np.float64(0.9712620000000002), 'accuracy': 0.8923771, 'dcr_share': 0.519, 'nndr_ratio': 1.08021283539278, 'passes': True}
+{'period': 2, 'frac': 0.0006, 'msl': 19, 'synth_seed': 42, 'qa_seed': 42, 'proxy_auc': np.float64(0.9470925), 'accuracy': 0.9022478, 'dcr_share': 0.536, 'nndr_ratio': 1.2480201102253599, 'passes': False}
+{'period': 2, 'frac': 0.0006, 'msl': 19, 'synth_seed': 42, 'qa_seed': 1, 'proxy_auc': np.float64(0.9470925), 'accuracy': 0.9025846, 'dcr_share': 0.528, 'nndr_ratio': 1.3744204195513787, 'passes': False}
+{'period': 2, 'frac': 0.0006, 'msl': 19, 'synth_seed': 7, 'qa_seed': 42, 'proxy_auc': np.float64(0.9527595), 'accuracy': 0.9023775, 'dcr_share': 0.524, 'nndr_ratio': 0.9936956647196937, 'passes': True}
+{'period': 2, 'frac': 0.0006, 'msl': 19, 'synth_seed': 7, 'qa_seed': 1, 'proxy_auc': np.float64(0.9527595), 'accuracy': 0.9044929, 'dcr_share': 0.525, 'nndr_ratio': 0.5933215951958268, 'passes': False}
+{'period': 2, 'frac': 0.0006, 'msl': 19, 'synth_seed': 11, 'qa_seed': 42, 'proxy_auc': np.float64(0.95120625), 'accuracy': 0.9053605, 'dcr_share': 0.527, 'nndr_ratio': 0.3157128990755888, 'passes': False}
+{'period': 2, 'frac': 0.0006, 'msl': 19, 'synth_seed': 11, 'qa_seed': 1, 'proxy_auc': np.float64(0.95120625), 'accuracy': 0.9026422, 'dcr_share': 0.526, 'nndr_ratio': 0.8648983151665602, 'passes': True}
+{'period': 2, 'frac': 0.0009, 'msl': 28, 'synth_seed': 42, 'qa_seed': 42, 'proxy_auc': np.float64(0.9602107499999999), 'accuracy': 0.9027107, 'dcr_share': 0.527, 'nndr_ratio': 0.9722995833525183, 'passes': True}
+{'period': 2, 'frac': 0.0009, 'msl': 28, 'synth_seed': 42, 'qa_seed': 1, 'proxy_auc': np.float64(0.9602107499999999), 'accuracy': 0.9038026, 'dcr_share': 0.532, 'nndr_ratio': 0.8276882645318117, 'passes': False}
+{'period': 2, 'frac': 0.0009, 'msl': 28, 'synth_seed': 7, 'qa_seed': 42, 'proxy_auc': np.float64(0.9564504999999999), 'accuracy': 0.8984628, 'dcr_share': 0.533, 'nndr_ratio': 0.18411923866044716, 'passes': False}
+{'period': 2, 'frac': 0.0009, 'msl': 28, 'synth_seed': 7, 'qa_seed': 1, 'proxy_auc': np.float64(0.9564504999999999), 'accuracy': 0.8993152, 'dcr_share': 0.534, 'nndr_ratio': 0.46748916992235084, 'passes': False}
+{'period': 2, 'frac': 0.0009, 'msl': 28, 'synth_seed': 11, 'qa_seed': 42, 'proxy_auc': np.float64(0.9602955), 'accuracy': 0.9004689, 'dcr_share': 0.529, 'nndr_ratio': 0.8698933085293143, 'passes': True}
+{'period': 2, 'frac': 0.0009, 'msl': 28, 'synth_seed': 11, 'qa_seed': 1, 'proxy_auc': np.float64(0.9602955), 'accuracy': 0.9029034, 'dcr_share': 0.53, 'nndr_ratio': 0.7787376711222672, 'passes': True}
+{'period': 2, 'frac': 0.0012, 'msl': 37, 'synth_seed': 42, 'qa_seed': 42, 'proxy_auc': np.float64(0.96237025), 'accuracy': 0.9024641, 'dcr_share': 0.525, 'nndr_ratio': 1.0065149714337756, 'passes': True}
+{'period': 2, 'frac': 0.0012, 'msl': 37, 'synth_seed': 42, 'qa_seed': 1, 'proxy_auc': np.float64(0.96237025), 'accuracy': 0.9013355, 'dcr_share': 0.526, 'nndr_ratio': 1.1173324017805701, 'passes': True}
+{'period': 2, 'frac': 0.0012, 'msl': 37, 'synth_seed': 7, 'qa_seed': 42, 'proxy_auc': np.float64(0.959241), 'accuracy': 0.899039, 'dcr_share': 0.521, 'nndr_ratio': 1.146798531216673, 'passes': False}
+{'period': 2, 'frac': 0.0012, 'msl': 37, 'synth_seed': 7, 'qa_seed': 1, 'proxy_auc': np.float64(0.959241), 'accuracy': 0.9003576, 'dcr_share': 0.528, 'nndr_ratio': 1.915266744784066, 'passes': False}
+{'period': 2, 'frac': 0.0012, 'msl': 37, 'synth_seed': 11, 'qa_seed': 42, 'proxy_auc': np.float64(0.9696229999999999), 'accuracy': 0.8985304, 'dcr_share': 0.531, 'nndr_ratio': 0.8664518727446288, 'passes': False}
+{'period': 2, 'frac': 0.0012, 'msl': 37, 'synth_seed': 11, 'qa_seed': 1, 'proxy_auc': np.float64(0.9696229999999999), 'accuracy': 0.9017861, 'dcr_share': 0.531, 'nndr_ratio': 0.9608733687961774, 'passes': False}
+{'period': 2, 'frac': 0.0018, 'msl': 56, 'synth_seed': 42, 'qa_seed': 42, 'proxy_auc': np.float64(0.9744067500000002), 'accuracy': 0.8962103, 'dcr_share': 0.531, 'nndr_ratio': 0.8342206272021883, 'passes': False}
+{'period': 2, 'frac': 0.0018, 'msl': 56, 'synth_seed': 42, 'qa_seed': 1, 'proxy_auc': np.float64(0.9744067500000002), 'accuracy': 0.899948, 'dcr_share': 0.53, 'nndr_ratio': 0.7881000452426287, 'passes': True}
+{'period': 2, 'frac': 0.0018, 'msl': 56, 'synth_seed': 7, 'qa_seed': 42, 'proxy_auc': np.float64(0.9742564999999999), 'accuracy': 0.8983274, 'dcr_share': 0.525, 'nndr_ratio': 0.973350293411353, 'passes': True}
+{'period': 2, 'frac': 0.0018, 'msl': 56, 'synth_seed': 7, 'qa_seed': 1, 'proxy_auc': np.float64(0.9742564999999999), 'accuracy': 0.8954108, 'dcr_share': 0.531, 'nndr_ratio': 1.6091392968400027, 'passes': False}
+{'period': 2, 'frac': 0.0018, 'msl': 56, 'synth_seed': 11, 'qa_seed': 42, 'proxy_auc': np.float64(0.97251), 'accuracy': 0.8980335, 'dcr_share': 0.527, 'nndr_ratio': 1.1618449637311445, 'passes': False}
+{'period': 2, 'frac': 0.0018, 'msl': 56, 'synth_seed': 11, 'qa_seed': 1, 'proxy_auc': np.float64(0.97251), 'accuracy': 0.8991525, 'dcr_share': 0.527, 'nndr_ratio': 1.6251747333611812, 'passes': False}
+                   proxy_auc  accuracy  dcr_share  nndr_ratio  pass_rate  n
+period frac   msl                                                          
+1      0.0006 9       0.9517    0.8977     0.5220      0.8272     0.5000  6
+       0.0009 14      0.9576    0.8956     0.5230      1.0323     0.3333  6
+       0.0012 19      0.9645    0.8971     0.5167      0.9128     0.6667  6
+       0.0018 28      0.9712    0.8939     0.5172      0.8634     0.6667  6
+2      0.0006 19      0.9504    0.9033     0.5277      0.9293     0.3333  6
+       0.0009 28      0.9590    0.9013     0.5308      0.8032     0.5000  6
+       0.0012 37      0.9637    0.9006     0.5270      1.0619     0.3333  6
+       0.0018 56      0.9737    0.8978     0.5285      1.0676     0.3333  6

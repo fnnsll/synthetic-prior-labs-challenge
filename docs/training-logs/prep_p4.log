@@ -1,0 +1,4 @@
+day 4: train 8000 groups (days 1..4)  hold 2000 (day 4)  msl=37  disc=(4000, 134)  drift=(4000, 134)
+day 4_steer: train 8000 groups (days 1..4)  hold 2000 (day 4)  msl=37  disc=(4000, 134)  drift=(4000, 134)
+day 4_steer: train 8000 groups (days 1..4)  hold 2000 (day 4)  msl=37  disc=(4000, 134)  drift=(4000, 134)
+exit=0

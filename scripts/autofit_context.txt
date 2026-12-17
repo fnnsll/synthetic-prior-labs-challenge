@@ -1,0 +1,1 @@
+Each row is one group (a sequence of up to 10 records, 10 source columns) in wide format: per-position columns <col>__t0..t9 (NaN padded), seq_len, and per-column summaries (mean/std/diff_mean/diff_std, or nunique for categoricals). Find what separates label 1 from label 0, and report which features drive the separation.

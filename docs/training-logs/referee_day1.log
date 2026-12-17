@@ -1,0 +1,2 @@
+day3/disc_control_1.csv: is_real AUC = 0.9993  (n=4000)
+day3/drift_1.csv: is_new AUC = 0.5092  (n=4000)

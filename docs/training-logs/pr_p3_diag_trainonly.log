@@ -1,0 +1,10 @@
+step autocorrelation, train-only split (period 3, fit 3000 / val 3000 groups, synth seed 42)
+                       arm   col   lag1   lag2   lag3   lag4
+                  real val james  0.191 -0.348 -0.569 -0.313
+                  real val david  0.099 -0.331 -0.436 -0.292
+                      none james -0.098 -0.042 -0.049 -0.026
+                      none david -0.180 -0.069 -0.079 -0.033
+day3/steering_base_p2.toml james  0.171 -0.111 -0.163 -0.132
+day3/steering_base_p2.toml david  0.097 -0.149 -0.189 -0.124
+             steering.toml james  0.154 -0.290 -0.456 -0.082
+             steering.toml david  0.078 -0.285 -0.358 -0.084

@@ -1,0 +1,14 @@
++ autofit start autofit_fidelity_5.csv --target label --task classification --metric roc_auc --drop group_id --max-iterations 10 --context Each row is one group (a sequence of up to 10 records, 10 source columns) in wide format: per-position columns <col>__t0..t9 (NaN padded), seq_len, and per-column summaries (mean/std/diff_mean/diff_std, or nunique for categoricals). Find what separates label 1 from label 0, and report which features drive the separation. --json
++ autofit start autofit_drift_5.csv --target label --task classification --metric roc_auc --drop group_id --max-iterations 10 --context Each row is one group (a sequence of up to 10 records, 10 source columns) in wide format: per-position columns <col>__t0..t9 (NaN padded), seq_len, and per-column summaries (mean/std/diff_mean/diff_std, or nunique for categoricals). Find what separates label 1 from label 0, and report which features drive the separation. --json
++ autofit wait -s 04cc68
++ autofit status -s 04cc68 --json
++ autofit wait -s 04cc68
++ autofit status -s 04cc68 --json
++ autofit wait -s 04cc68
++ autofit status -s 04cc68 --json
++ autofit wait -s 04cc68
++ autofit status -s 04cc68 --json
++ autofit wait -s 5afa4c
++ autofit status -s 5afa4c --json
+wall 397.29s
+exit=0

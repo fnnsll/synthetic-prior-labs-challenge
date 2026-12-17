@@ -1,0 +1,6 @@
++ /home/fnnsll/Hive/Honey/synthetic/.venv/bin/python scripts/day3_prep.py 5 --out-dir /home/fnnsll/Hive/Honey/synthetic/day3/loop/p5/bare
+day 5: train 10000 groups (days 1..5)  hold 2000 (day 5)  msl=46  disc=(4000, 134)  drift=(4000, 134)
++ /home/fnnsll/Hive/Honey/synthetic/.venv/bin/python scripts/day3_prep.py 5 --steering /home/fnnsll/Hive/Honey/synthetic/day3/loop/p5/base_steering.toml --out-dir /home/fnnsll/Hive/Honey/synthetic/day3/loop/p5/steered
+day 5_steer: train 10000 groups (days 1..5)  hold 2000 (day 5)  msl=46  disc=(4000, 134)  drift=(4000, 134)
+wall 432.49s
+exit=0

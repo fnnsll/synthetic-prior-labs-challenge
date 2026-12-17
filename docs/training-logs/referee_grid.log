@@ -1,0 +1,6 @@
+day3/grid_n500.csv: is_real AUC = 1.0000  (n=4000)
+day3/grid_n1000.csv: is_real AUC = 1.0000  (n=4000)
+day3/grid_n2000.csv: is_real AUC = 1.0000  (n=4000)
+day3/grid_n4000.csv: is_real AUC = 1.0000  (n=4000)
+day3/grid_n8000.csv: is_real AUC = 0.9999  (n=4000)
+day3/grid_n10000.csv: is_real AUC = 0.9999  (n=4000)

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autofit as adversary: a steering loop for synthetic sequential data</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6474; --line:#dfe3ea; --bg:#fbfbfd; --card:#fff; --accent:#2f5fd0; --good:#1f8a4c; --bad:#b23b3b; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6e9ef; --muted:#9aa3b2; --line:#2c3340; --bg:#14171d; --card:#1b1f27; --accent:#7ea2ff; --good:#5cc98a; --bad:#ef7b7b; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:40px 22px 80px; }
+  h1 { font-size:1.9rem; line-height:1.2; margin:0 0 .4em; }
+  h2 { font-size:1.3rem; margin:2.2em 0 .6em; padding-top:.4em; border-top:1px solid var(--line); }
+  h3 { font-size:1.05rem; margin:1.4em 0 .4em; }
+  p, li { max-width:72ch; }
+  .lede { color:var(--muted); font-size:1.08rem; }
+  table { border-collapse:collapse; width:100%; margin:.8em 0 1em; font-variant-numeric:tabular-nums; font-size:.95rem; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:.85rem; }
+  td.n { text-align:right; } th.n { text-align:right; }
+  tr.hl td { font-weight:600; }
+  .good { color:var(--good); } .bad { color:var(--bad); }
+  .flow { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:1em 0; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 11px; font-size:.86rem; }
+  .step b { display:block; font-size:.95rem; margin-bottom:3px; }
+  .step .who { color:var(--accent); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; }
+  @media (max-width:720px) { .flow { grid-template-columns:1fr 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:1em 0; }
+  .tag { display:inline-block; font-size:.72rem; padding:1px 7px; border-radius:10px; border:1px solid var(--line); color:var(--muted); margin-left:4px; vertical-align:2px; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:0 4px; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.85rem; }
+  svg text { fill:var(--muted); font-size:11px; }
+  .small { font-size:.85rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Autofit as adversary: a steering loop for synthetic sequential data</h1>
+<p class="lede">Prior Labs Advent of TabPFN-4, Day 3, Track B. An AutoML agent tries to tell real from synthetic data;
+a second agent turns what it finds into a pull request against the generator; a CI gate only lets the PR through if
+the data gets harder to detect without losing privacy or accuracy; a human merge is the approval.</p>
+<p class="small">Every number below is measured unless marked otherwise. AUC is how well a judge separates real from
+synthetic: 0.5 means indistinguishable, so lower is better.</p>
+
+<h2>1. How the process works</h2>
+
+<p>The data is the public MOSTLY AI Prize sequential set: groups of up to 10 records with 10 columns (7 numeric, 3
+categorical). We split it into periods ("days") and run one loop per period. Each loop is one command,
+<code>scripts/day3_loop.py K</code>, with five stages:</p>
+
+<div class="flow">
+  <div class="step"><span class="who">script</span><b>1 · prep</b>Build synthetic data with the steering currently merged, plus an unsteered baseline.</div>
+  <div class="step"><span class="who">Autofit</span><b>2 · adversary</b>Autofit builds TabPFN-4 models to separate the real holdout from synthetic (fidelity), and this period from the last (drift, a control).</div>
+  <div class="step"><span class="who">Claude Code</span><b>3 · defend</b>A headless defender reads Autofit's reports, diagnoses on training data only, and edits <code>steering.toml</code>. Output: a PR.</div>
+  <div class="step"><span class="who">CI</span><b>4 · gate</b>Old vs new steering on a train-only split: two judges must get worse at detection, privacy must hold, accuracy may drop ≤ 0.005.</div>
+  <div class="step"><span class="who">script</span><b>5 · compare</b>All arms scored once on the real holdout. A human reads it and merges or not.</div>
+</div>
+
+<h3>What the defender is allowed to change</h3>
+<p><code>steering.toml</code> has four levers, each a small, reviewable entry:</p>
+<table>
+  <tr><th>lever</th><th>what it does</th><th>example</th></tr>
+  <tr><td><code>[[history]]</code></td><td>extra inputs for the generator</td><td>a partner column's last step</td></tr>
+  <tr><td><code>[[target]]</code></td><td>predict a step change instead of a level</td><td>keeps persistence and co-movement</td></tr>
+  <tr><td><code>[[referee]]</code></td><td>a frozen finding the gate re-measures every time</td><td>James's lag-3 step reversal</td></tr>
+  <tr><td><code>[generator]</code></td><td>which generator and its options</td><td><code>engine = "tabpfn"</code>, <code>lags = 4</code></td></tr>
+</table>
+
+<h3>Safety rails</h3>
+<ul>
+  <li><b>The defender never sees the holdout.</b> It diagnoses on a train-only split; only stage 5 touches the holdout.</li>
+  <li><b>Privacy is fixed, not steered:</b> every arm goes through the same selection step, and the gate requires
+    MOSTLY AI's distance checks (dcr_share ≤ 0.519, nndr_ratio ≥ 0.54).</li>
+  <li><b>A guard limits what a PR may touch</b> (<code>scripts/steering_guard.py</code>), and every PR reruns the tests.</li>
+  <li><b>Keys come from the environment only.</b> TabPFN for the generator, judges and Autofit's models; Anthropic for the two agents.</li>
+</ul>
+
+<h2>2. The worked example: day 4 → day 5</h2>
+<p>We ran the full loop for period 5, with Autofit raised to 30 experiments, as a simulated PR
+(<code>scripts/simulate_pr.py</code>, in a sandbox copy of the repo).</p>
+
+<h3>What Autofit found</h3>
+<p>Autofit's own CV AUC on the fidelity table (real holdout vs the merged generator), experiment by experiment. The
+line is its best so far.</p>
+<svg id="chart" viewBox="0 0 860 260" width="100%" role="img" aria-label="Autofit CV AUC per experiment, 30 experiments"></svg>
+<table>
+  <tr><th>new best at</th><th>idea (Autofit's name)</th><th class="n">CV AUC</th><th class="n">vs baseline</th></tr>
+  <tr><td>#9</td><td>step changes at each position</td><td class="n">0.7906</td><td class="n">+0.004</td></tr>
+  <tr><td>#12</td><td>second-order step changes</td><td class="n">0.7915</td><td class="n">+0.005</td></tr>
+  <tr><td>#17</td><td>correlation between columns within a group</td><td class="n">0.7959</td><td class="n">+0.010</td></tr>
+  <tr><td>#20</td><td>correlation of step changes</td><td class="n">0.7966</td><td class="n">+0.010</td></tr>
+  <tr><td>#24</td><td>numeric columns explained by a category (eta²)</td><td class="n">0.8014</td><td class="n">+0.015</td></tr>
+  <tr class="hl"><td>#29</td><td>the same, John's category only</td><td class="n">0.8027</td><td class="n">+0.016</td></tr>
+</table>
+<p>The drift session (period 5 vs period 4, real vs real) stayed at 0.49–0.52, so none of these is drift between periods.</p>
+
+<h3>What the defender did</h3>
+<p>It changed one setting and added two frozen findings:</p>
+<pre>[generator]
+lags = 4        # was 3: a step change 3 back needs the value 4 back</pre>
+<p>Its reasoning: the strongest real step reversal (James, lag 3) is out of the generator's reach with only 3 lags.
+That targets a regression we had logged when switching from the tree generator to TabPFN. It also guessed that the
+change might fix the category finding; it marked that as untested. Its draft gate hit the TabPFN daily quota, and it
+said so and marked the PR "not gated" rather than claiming a result.</p>
+
+<h3>The CI gate (training split, seed 42)</h3>
+<table>
+  <tr><th></th><th class="n">local judge</th><th class="n">TabPFN judge</th><th class="n">accuracy</th><th>privacy</th></tr>
+  <tr><td>current steering</td><td class="n">0.764</td><td class="n">0.825</td><td class="n">0.925</td><td>pass</td></tr>
+  <tr class="hl"><td>defender's PR</td><td class="n">0.689</td><td class="n">0.763</td><td class="n">0.929</td><td>pass</td></tr>
+</table>
+<p>All four checks pass. Per frozen finding (univariate AUC, floor ≈ 0.50–0.51):</p>
+<table>
+  <tr><th>finding</th><th class="n">before</th><th class="n">after</th><th></th></tr>
+  <tr><td>James lag-3 autocorrelation</td><td class="n">0.659</td><td class="n">0.559</td><td class="good">fixed most of the gap</td></tr>
+  <tr><td>James lag-3 step reversal</td><td class="n">0.598</td><td class="n">0.510</td><td class="good">at the floor</td></tr>
+  <tr><td>David lag-3 step reversal</td><td class="n">0.552</td><td class="n">0.512</td><td class="good">at the floor</td></tr>
+  <tr><td>James lag-4 step reversal</td><td class="n">0.585</td><td class="n">0.575</td><td class="bad">barely moved</td></tr>
+  <tr><td>Mike explained by John's category</td><td class="n">0.561</td><td class="n">0.554</td><td class="bad">barely moved</td></tr>
+</table>
+<p>So the change did what it was designed for, and the defender's guess about the category finding was wrong. That
+finding is the obvious target for the next period.</p>
+
+<h3>The comparison on the real period-5 holdout</h3>
+<table>
+  <tr><th>arm</th><th class="n">local judge</th><th class="n">TabPFN judge</th><th class="n">MOSTLY AI accuracy</th><th class="n">privacy</th></tr>
+  <tr><td>tree generator, no steering</td><td class="n">0.952</td><td class="n">1.000</td><td class="n">0.890</td><td class="n">1 of 2 seeds</td></tr>
+  <tr><td>merged steering (TabPFN + group length)</td><td class="n">0.680</td><td class="n">0.784</td><td class="n">0.906</td><td class="n">2 of 2</td></tr>
+  <tr class="hl"><td>defender's PR (+ lags = 4)</td><td class="n">0.617</td><td class="n">0.717</td><td class="n">0.906</td><td class="n">2 of 2</td></tr>
+</table>
+<p>The holdout agrees with the gate: −0.064 on the local judge and −0.067 on the TabPFN judge, accuracy unchanged.</p>
+
+<h2>3. What we learned across the run</h2>
+
+<div class="card"><b>Steering a weak generator gives steady but capped gains.</b> On the tree generator, steering cut
+the local judge from 0.95 to 0.87 on the period-5 holdout, but the strongest judge barely moved (TabPFN 0.9996 →
+0.990), and accuracy fell. The model class set the ceiling.</div>
+
+<div class="card"><b>The biggest gain came from a diagnosis.</b> Tracing late-step drift showed that <i>group length
+predicts content from step 0</i> (step-0 TVD between long and short groups 0.61–0.72 for three columns, vs about 0.05
+for a random split), and the generators ignored it. Conditioning on length and switching to a TabPFN generator moved
+every judge (TabPFN judge 0.990 → 0.784) and raised accuracy. It wasn't calibration: a prior-shift correction did
+nothing.</div>
+
+<div class="card"><b>Steering still works on the stronger generator.</b> This period's PR is the evidence: one
+structural setting, aimed at a frozen finding, took the TabPFN judge from 0.784 to 0.717 on the holdout. We had
+expected smaller gains here; that expectation was wrong for this step.</div>
+
+<div class="card"><b>Autofit is budget-bound.</b> Its best gain grows with experiments: +0.005 at 10, +0.010 at 20,
++0.016 at 30 (the 30-experiment run is a fresh session on the same table), with new kinds of finding each time (step changes, then cross-column correlation, then category
+effects). Every run had its best near its end. Single gains are within about 1–2 standard errors at 4,000 rows, so
+the defender's train-only check, not Autofit's score, decides what counts.</div>
+
+<div class="card"><b>The gate needs an accuracy check and real verdicts.</b> Judges alone passed a change that cost
+0.13 accuracy, so the gate checks accuracy too. This run found one more gap: a gate that crashed (on a quota error)
+was recorded as a failure. It now stops the loop instead.</div>
+
+<h2>4. Honest caveats</h2>
+<ul>
+  <li>The gate used one synthesis seed (42), and the holdout comparison one synthesis per arm (scored with two MOSTLY AI seeds). Seeds 7 and 11 would firm it up.</li>
+  <li>The PR arm's nearest-neighbour ratio on the training split is 54.9 (control 0.91). It passes, but values that
+    large also appear on the holdout for the merged arm (10.9), so the metric seems unstable with a near-zero
+    divisor. Not investigated.</li>
+  <li>Prep for this run was reused from an identical earlier build (same steering, code and script) to save ~1.2M tokens.</li>
+  <li>The TabPFN key split didn't apply to Autofit: all its usage landed on the second key. Cause not checked.</li>
+  <li>About 9.4M TabPFN tokens in total (key 2 ≈ 5M to its daily limit, key 1 2.85M gate + 1.54M compare),
+    more than one key's 5M daily allowance.</li>
+  <li>The defender found that <code>steering_diagnose.py</code> ignores <code>[generator]</code>, so its diagnosis tables
+    describe the tree generator. Not yet fixed.</li>
+</ul>
+
+<h2>5. Reproduce it</h2>
+<pre>uv sync
+uv run python scripts/ingest_prize_eval.py
+mkdir -p csv; zcat csv/prize/stage1/sequential-training.csv.gz > csv/sequential-training.csv
+uv tool install --exclude-newer 2026-12-08 "git+https://github.com/PriorLabs/autofit#subdirectory=plugins/autofit"
+npm install -g @anthropic-ai/claude-code
+# TABPFN_TOKEN and ANTHROPIC_API_KEY in the environment
+.venv/bin/python scripts/simulate_pr.py 5 --autofit-iterations 30 --drift-iterations 10</pre>
+<p>All logs of the recorded run, the PR, the patch and Autofit's reports: <code>docs/runs/p4-to-p5/</code>
+(start with <code>REPRODUCE.md</code>).</p>
+
+</main>
+<script>
+const s = [0.7863,0.7845,0.7845,0.7849,0.7554,0.7814,0.7597,0.7861,0.7906,0.7871,0.79,0.7915,0.7894,0.7898,0.7896,
+           0.7906,0.7959,0.7958,0.7933,0.7966,0.7916,0.795,0.7942,0.8014,0.7996,0.8009,0.8007,0.7952,0.8027,0.8026];
+const svg = document.getElementById("chart"), W = 860, H = 260, L = 48, R = 14, T = 14, B = 34;
+const lo = 0.75, hi = 0.81, x = i => L + i * (W - L - R) / (s.length - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+const css = getComputedStyle(document.documentElement), c = n => css.getPropertyValue(n).trim();
+let h = "";
+for (const v of [0.75, 0.77, 0.79, 0.81]) h += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${c('--line')}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text>`;
+h += `<line x1="${L}" x2="${W - R}" y1="${y(s[0])}" y2="${y(s[0])}" stroke="${c('--muted')}" stroke-dasharray="4 4"/><text x="${W - R}" y="${y(s[0]) + 14}" text-anchor="end">baseline 0.786</text>`;
+for (const i of [0, 9, 19, 29]) h += `<text x="${x(i)}" y="${H - 12}" text-anchor="middle">#${i + 1}</text>`;
+let best = -1, pts = [];
+s.forEach((v, i) => { best = Math.max(best, v); pts.push(`${x(i)},${y(best)}`); });
+h += `<polyline points="${pts.join(" ")}" fill="none" stroke="${c('--accent')}" stroke-width="2"/>`;
+s.forEach((v, i) => h += `<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="${c('--muted')}" opacity=".7"><title>#${i + 1}: ${v}</title></circle>`);
+svg.innerHTML = h;
+</script>
+</body>
+</html>

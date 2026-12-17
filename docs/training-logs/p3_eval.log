@@ -1,0 +1,4 @@
+{'arm': 'control', 'qa_seed': 42, 'auc_base': np.float64(0.9557), 'auc_ref': np.float64(0.9898), 'accuracy': 0.8921, 'dcr_share': 0.512, 'nndr': 2.859, 'privacy_ok': True}
+{'arm': 'control', 'qa_seed': 1, 'auc_base': np.float64(0.9557), 'auc_ref': np.float64(0.9898), 'accuracy': 0.894, 'dcr_share': 0.507, 'nndr': 0.999, 'privacy_ok': True}
+{'arm': 'steered', 'qa_seed': 42, 'auc_base': np.float64(0.9018), 'auc_ref': np.float64(0.9146), 'accuracy': 0.8838, 'dcr_share': 0.506, 'nndr': 1.296, 'privacy_ok': True}
+{'arm': 'steered', 'qa_seed': 1, 'auc_base': np.float64(0.9018), 'auc_ref': np.float64(0.9146), 'accuracy': 0.8858, 'dcr_share': 0.507, 'nndr': 1.035, 'privacy_ok': True}

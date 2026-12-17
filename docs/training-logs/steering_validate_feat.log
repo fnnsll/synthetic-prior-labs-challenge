@@ -1,0 +1,85 @@
+  return _per_group(df, lambda g: float(np.nanmean(np.abs(
+  return _per_group(df, lambda g: float(np.nanmean(np.abs(
+
+
+
+
+{'arm': 'control', 'seed': 42, 'msl': 9, 'auc': np.float64(0.99491825), 'accuracy': 0.8846108, 'dcr_share': 0.506, 'nndr_ratio': 2.9468722320152563, 'privacy_ok': True}
+
+
+
+
+
+
+
+
+{'arm': 'control', 'seed': 7, 'msl': 9, 'auc': np.float64(0.9930632500000001), 'accuracy': 0.884902, 'dcr_share': 0.521, 'nndr_ratio': 1.3917546309755089, 'privacy_ok': False}
+
+
+
+
+
+
+
+
+{'arm': 'control', 'seed': 11, 'msl': 9, 'auc': np.float64(0.9936484999999999), 'accuracy': 0.8824231, 'dcr_share': 0.511, 'nndr_ratio': 2.1152548200241323, 'privacy_ok': True}
+
+
+
+
+
+
+
+
+{'arm': 'steered', 'seed': 42, 'msl': 9, 'auc': np.float64(0.9948662500000001), 'accuracy': 0.8828672, 'dcr_share': 0.513, 'nndr_ratio': 0.5977251849276478, 'privacy_ok': True}
+
+
+
+
+
+
+
+
+{'arm': 'steered', 'seed': 7, 'msl': 9, 'auc': np.float64(0.9946504999999999), 'accuracy': 0.8825572, 'dcr_share': 0.516, 'nndr_ratio': 0.6455569417040031, 'privacy_ok': True}
+
+
+
+
+
+
+
+
+{'arm': 'steered', 'seed': 11, 'msl': 9, 'auc': np.float64(0.993207), 'accuracy': 0.8861561, 'dcr_share': 0.5, 'nndr_ratio': 0.3766457106270233, 'privacy_ok': False}
+
+
+
+
+## Steering validation — `steering.toml` (period 2, train-only split, fit 2000 / val 2000 groups, core post {'pool_mult': 8, 'dedup': False, 'sep_weight': 0.0, 'iterations': 500, 'ref_frac': 0.5, 'target_share': 0.45}, judge + 11 referee features)
+
+```
+            auc  auc_sd  accuracy  dcr_share  nndr_ratio  privacy_pass
+arm                                                                   
+control  0.9939  0.0009    0.8840     0.5127      2.1153        0.6667
+steered  0.9942  0.0009    0.8839     0.5097      0.5977        0.6667
+```
+
+- ✅ steered privacy pass rate 0.67 >= 0.67
+- ❌ AUC gain (control - steered) -0.0004 > 0.0000
+
+Per frozen finding (univariate real-vs-synthetic AUC, 0.5 = indistinguishable; floor = real fit vs real val):
+
+```
+                           real_mean  control_mean  steered_mean  floor_auc  control_auc  steered_auc  steer_gain
+feature                                                                                                          
+ref__absdiff2__jacob           3.536         3.168         3.366      0.501        0.511        0.506       0.004
+ref__acf2__david              -0.264        -0.000        -0.039      0.510        0.666        0.636       0.031
+ref__acf2__james              -0.281         0.061         0.050      0.505        0.700        0.683       0.017
+ref__acf3__david              -0.482        -0.092        -0.187      0.501        0.703        0.657       0.045
+ref__acf3__james              -0.574        -0.035        -0.115      0.508        0.768        0.721       0.047
+ref__constfrac__sarah          0.679         0.585         0.563      0.515        0.607        0.624      -0.017
+ref__corr__david__james       -0.702        -0.552        -0.561      0.506        0.678        0.676       0.002
+ref__dcorr__james__lucas       0.935         0.672         0.638      0.502        0.874        0.889      -0.016
+ref__nmissing__sarah           1.166         1.217         1.258      0.503        0.662        0.680      -0.018
+ref__resacf__james__lucas      0.939         0.728         0.737      0.523        0.855        0.860      -0.005
+ref__resacf__lucas__james      0.967         0.784         0.795      0.512        0.936        0.939      -0.003
+```

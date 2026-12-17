@@ -1,0 +1,175 @@
+# Steering config: which history features the steered synthesizer conditions on.
+# Read by nogan_synth.steer.load_history_features (day3_prep.py --steering, steering_validate.py).
+# Changed only through a steering PR (see docs/defender-mandate.md), with evidence in the PR body.
+# Each entry: template + its args, the reason, and the adversary finding(s) it answers.
+
+[meta]
+# last completed period whose findings this config answers; CI validates on train_1..period only
+period = 3
+# Only findings seen in more than one Autofit session are used: the agent explores differently each
+# session (P1's top feature, residual persistence 0.884, was not rebuilt in P2), so single-session
+# findings are weaker evidence. Superseded P1-only mapping (9 features): docs/day3-autofit-theory.md.
+
+[[history]]
+template = "lag"
+col = "james"
+k = 2
+reason = "synthetic james mis-matches 2-step autocorrelation; the lag-1 chain has no 2-step memory"
+source = "3caf0f james__acf2 0.709; 75e491 james__acf2 0.71"
+
+[[history]]
+template = "lag"
+col = "david"
+k = 2
+reason = "same 2-step autocorrelation gap in david"
+source = "3caf0f david__acf2 0.664; 75e491 david__acf2 0.67"
+
+[[history]]
+template = "delta"
+col = "james"
+reason = "james co-moves with lucas/david in real groups; give last step's james change as context"
+source = "3caf0f dcorr__james_lucas 0.810; 75e491 david_james__corr 0.63"
+
+[[history]]
+template = "delta"
+col = "david"
+reason = "partner of the james co-movement (P2)"
+source = "75e491 david_james__corr 0.63"
+
+[[history]]
+template = "delta"
+col = "lucas"
+reason = "partner of the james co-movement (P1)"
+source = "3caf0f dcorr__james_lucas 0.810"
+
+[[history]]
+template = "delta"
+col = "james"
+k = 2
+reason = "steps reverse the step 2-3 back (P3): step acf lag2 real -0.30 vs steered -0.14; a step-target tree needs that step as input"
+source = "P3 per-finding diagnosis on day3/synth_control_3_steer.csv"
+
+[[history]]
+template = "delta"
+col = "james"
+k = 3
+reason = "step acf lag3 real -0.52 vs steered -0.16 (P3)"
+source = "P3 per-finding diagnosis"
+
+[[history]]
+template = "delta"
+col = "david"
+k = 2
+reason = "step acf lag2 real -0.28 vs steered -0.18 (P3)"
+source = "P3 per-finding diagnosis"
+
+[[history]]
+template = "delta"
+col = "david"
+k = 3
+reason = "step acf lag3 real -0.41 vs steered -0.17 (P3)"
+source = "P3 per-finding diagnosis"
+
+# --- Frozen findings for the judges (CI gate, referee): one entry per adversary giveaway answered so far.
+# Kept even after a fix, so "fixed" is judged by the same statistic, not by the next agent rebuilding it.
+
+[[referee]]
+template = "acf"
+col = "james"
+k = 2
+source = "3caf0f james__acf2 0.709; 75e491 james__acf2 0.71"
+
+[[referee]]
+template = "acf"
+col = "james"
+k = 3
+source = "3caf0f james__acf3 0.786"
+
+[[referee]]
+template = "acf"
+col = "david"
+k = 2
+source = "3caf0f david__acf2 0.664; 75e491 david__acf2 0.67"
+
+[[referee]]
+template = "acf"
+col = "david"
+k = 3
+source = "3caf0f david__acf3 0.723"
+
+[[referee]]
+template = "residual_acf"
+col = "lucas"
+partner = "james"
+source = "3caf0f lucas__jres_acf1 0.884"
+
+[[referee]]
+template = "residual_acf"
+col = "james"
+partner = "lucas"
+source = "3caf0f james__jres_acf1 0.787"
+
+[[referee]]
+template = "diff_corr"
+col = "james"
+partner = "lucas"
+source = "3caf0f dcorr__james_lucas 0.810"
+
+[[referee]]
+template = "corr"
+col = "david"
+partner = "james"
+source = "75e491 david_james__corr 0.63"
+
+[[referee]]
+template = "abs_diff"
+col = "jacob"
+k = 2
+source = "75e491 jacob__absdiff2 ~0.60"
+
+[[referee]]
+template = "const_frac"
+col = "sarah"
+source = "75e491 sarah__const_frac"
+
+[[referee]]
+template = "n_missing"
+col = "sarah"
+source = "3caf0f sarah__nmissing 0.631"
+
+[[referee]]
+template = "acf"
+col = "james"
+k = 3
+step = true
+source = "P3 diagnosis: step acf lag3 real -0.52 vs steered -0.16"
+
+[[referee]]
+template = "acf"
+col = "david"
+k = 3
+step = true
+source = "P3 diagnosis: step acf lag3 real -0.41 vs steered -0.17"
+
+# --- Target transforms: what the transition tree predicts (mechanism change, nogan_synth.steer.target_transforms).
+# Leaf draws put noise on the level each step; predicting the step change keeps persistence/co-movement.
+
+[[target]]
+template = "step_change"
+col = "james"
+reason = "most persistent column (within-group ICC 0.91); acf2/acf3 giveaways"
+source = "3caf0f james__acf2/3; 75e491 james__acf2; per-finding breakdown"
+
+[[target]]
+template = "step_change"
+col = "lucas"
+partner = "james"
+reason = "lucas residual from james persists (real 0.97 vs synth 0.78); step co-movement 0.94 vs 0.67"
+source = "3caf0f lucas__jres_acf1 0.884, dcorr__james_lucas 0.810"
+
+[[target]]
+template = "step_change"
+col = "david"
+partner = "james"
+reason = "david-james steps correlate -0.80 in real data; david acf2/acf3 giveaways"
+source = "75e491 david__acf2, david_james__corr 0.63"

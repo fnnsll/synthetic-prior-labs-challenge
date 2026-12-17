@@ -1,0 +1,17 @@
+  return _per_group(df, lambda g: float(np.nanmean(np.abs(
+  return _per_group(df, lambda g: float(np.nanmean(np.abs(
+{'arm': 'bare', 'auc_base': np.float64(0.950989), 'auc_ref': np.float64(0.99077225), 'tabpfn': np.float64(0.999356), 'qa_seed': 42, 'accuracy': 0.8951648, 'dcr_share': 0.505, 'nndr': 0.7008401834536079, 'privacy_ok': True}
+{'arm': 'bare', 'auc_base': np.float64(0.950989), 'auc_ref': np.float64(0.99077225), 'tabpfn': np.float64(0.999356), 'qa_seed': 1, 'accuracy': 0.8990939, 'dcr_share': 0.506, 'nndr': 1.2605664694595826, 'privacy_ok': True}
+Mean of empty slice
+Mean of empty slice
+{'arm': 'day3', 'auc_base': np.float64(0.8803427500000001), 'auc_ref': np.float64(0.8960997500000001), 'tabpfn': np.float64(0.9906780000000002), 'qa_seed': 42, 'accuracy': 0.8861422, 'dcr_share': 0.51, 'nndr': 0.5265718604257963, 'privacy_ok': False}
+{'arm': 'day3', 'auc_base': np.float64(0.8803427500000001), 'auc_ref': np.float64(0.8960997500000001), 'tabpfn': np.float64(0.9906780000000002), 'qa_seed': 1, 'accuracy': 0.887269, 'dcr_share': 0.509, 'nndr': 0.8572212035604747, 'privacy_ok': True}
+Mean of empty slice
+Mean of empty slice
+{'arm': 'current', 'auc_base': np.float64(0.8541355), 'auc_ref': np.float64(0.8697357500000001), 'tabpfn': np.float64(0.98970425), 'qa_seed': 42, 'accuracy': 0.886566, 'dcr_share': 0.508, 'nndr': 0.8052808428709074, 'privacy_ok': True}
+{'arm': 'current', 'auc_base': np.float64(0.8541355), 'auc_ref': np.float64(0.8697357500000001), 'tabpfn': np.float64(0.98970425), 'qa_seed': 1, 'accuracy': 0.8875235, 'dcr_share': 0.504, 'nndr': 0.5122376704646977, 'privacy_ok': False}
+         auc_base  auc_ref  tabpfn  accuracy  dcr_share    nndr  privacy_ok
+arm                                                                        
+bare       0.9510   0.9908  0.9994    0.8971     0.5055  0.7008         1.0
+day3       0.8803   0.8961  0.9907    0.8867     0.5095  0.5266         0.5
+current    0.8541   0.8697  0.9897    0.8870     0.5060  0.5122         0.5

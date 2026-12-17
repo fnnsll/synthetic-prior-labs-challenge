@@ -1,0 +1,57 @@
+# The CI gate for steering PRs (docs/defender-mandate.md, docs/process.md §3).
+# guard: the diff stays inside the defender's allowed paths; steering code never reads holdouts.
+# tests: contract tests (no-lookahead, generators, loop driver).
+# validate: PR steering vs merged steering on a train-only split: privacy, local judge, TabPFN judge, accuracy.
+# Secrets: TABPFN_TOKEN. Note: PRs opened by the loop workflow with GITHUB_TOKEN do not trigger this workflow
+# (GitHub rule); the loop runs the same gate itself and puts the result in the PR body.
+name: steering-gate
+
+on:
+  pull_request:
+    paths: ["steering.toml", "src/nogan_synth/**", "scripts/day3_prep.py", "scripts/steering_*.py", "tests/**"]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Path and holdout guard (steer/* branches only)
+        if: startsWith(github.head_ref, 'steer/')
+        run: python scripts/steering_guard.py origin/${{ github.base_ref }}
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run pytest tests -q
+
+  validate:
+    needs: [guard, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TABPFN_TOKEN: ${{ secrets.TABPFN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Data (public MOSTLY AI Prize file)
+        run: |
+          uv run python scripts/ingest_prize_eval.py
+          mkdir -p csv && zcat csv/prize/stage1/sequential-training.csv.gz > csv/sequential-training.csv
+      - name: Merged steering as the control arm
+        run: |
+          git fetch --depth 1 origin "${{ github.base_ref }}"
+          git show "origin/${{ github.base_ref }}:steering.toml" > base_steering.toml 2>/dev/null || rm -f base_steering.toml
+      - name: "Gate (1 synth seed: a TabPFN-engine arm costs ~1.2M tokens per seed)"
+        run: |
+          BASE=""; test -f base_steering.toml && BASE="--base base_steering.toml"
+          uv run python scripts/steering_validate.py steering.toml $BASE --tabpfn --synth-seeds 42 --summary gate.md
+      - name: Publish summary
+        if: always()
+        run: test -f gate.md && cat gate.md >> "$GITHUB_STEP_SUMMARY" || true

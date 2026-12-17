@@ -1,0 +1,101 @@
+[2026-12-11 02:35:25,952] INFO   : Global random_state set to `42`
+[2026-12-11 02:35:26,384] INFO   : prepared training data for accuracy: (2000, 21)
+[2026-12-11 02:35:26,465] INFO   : prepared holdout data for accuracy: (4000, 21)
+[2026-12-11 02:35:26,545] INFO   : prepared synthetic data for accuracy: (4000, 21)
+[2026-12-11 02:35:26,680] INFO   : prepared original data for coherence: (46503, 11)
+[2026-12-11 02:35:26,772] INFO   : prepared synthetic data for coherence: (31708, 11)
+[2026-12-11 02:35:26,785] INFO   : stored bins used for training data for coherence
+[2026-12-11 02:35:26,956] INFO   : encode datasets for embeddings
+[2026-12-11 02:35:27,286] INFO   : calculated embeddings: syn=(15527, 18), trn=(15527, 18), hol=(15527, 18)
+[2026-12-11 02:35:27,286] INFO   : report accuracy and correlations
+[2026-12-11 02:35:27,286] INFO   : calculate original data bins
+[2026-12-11 02:35:27,313] INFO   : store original data bins
+[2026-12-11 02:35:27,337] INFO   : calculate synthetic data bins
+[2026-12-11 02:35:27,353] INFO   : calculate correlations
+[2026-12-11 02:35:28,970] INFO   : calculate correlations
+[2026-12-11 02:35:29,782] INFO   : calculated univariates for 11 columns in 0.69 seconds
+[2026-12-11 02:35:30,178] INFO   : calculated bivariate accuracies for 130 combinations in 0.40 seconds
+[2026-12-11 02:35:30,583] INFO   : calculated trivariate accuracies for 165 combinations in 0.41 seconds
+[2026-12-11 02:35:30,599] INFO   : calculate numeric univariate kdes
+[2026-12-11 02:35:30,687] INFO   : calculate numeric univariate kdes
+[2026-12-11 02:35:30,734] INFO   : calculate categorical univariate counts
+[2026-12-11 02:35:30,746] INFO   : calculate categorical univariate counts
+[2026-12-11 02:35:30,775] INFO   : calculated univariate bin counts for 21 columns in 0.02 seconds
+[2026-12-11 02:35:30,879] INFO   : calculated bivariate bin counts for 130 combinations in 0.10 seconds
+[2026-12-11 02:35:30,907] INFO   : calculated univariate bin counts for 21 columns in 0.01 seconds
+[2026-12-11 02:35:30,992] INFO   : calculated bivariate bin counts for 130 combinations in 0.08 seconds
+[2026-12-11 02:35:30,992] INFO   : plot univariates
+[2026-12-11 02:35:31,125] INFO   : plot bivariates
+[2026-12-11 02:35:31,478] INFO   : report sequences per distinct category
+[2026-12-11 02:35:31,478] INFO   : calculate sequences per distinct category for training
+[2026-12-11 02:35:31,549] INFO   : store sequences per distinct category artifacts for training
+[2026-12-11 02:35:31,589] INFO   : calculate sequences per distinct category for synthetic
+[2026-12-11 02:35:31,638] INFO   : calculate sequences per distinct category accuracy
+[2026-12-11 02:35:31,651] INFO   : store sequences per distinct category accuracy
+[2026-12-11 02:35:31,652] INFO   : make and store sequences per distinct category plots
+[2026-12-11 02:35:31,714] INFO   : report distinct categories per sequence
+[2026-12-11 02:35:31,714] INFO   : calculate distinct categories per sequence for training
+[2026-12-11 02:35:31,732] INFO   : calculate distinct categories per sequence for synthetic
+[2026-12-11 02:35:31,742] INFO   : bin distinct categories per sequence for training
+[2026-12-11 02:35:31,751] INFO   : store distinct categories per sequence bins for training
+[2026-12-11 02:35:31,763] INFO   : bin distinct categories per sequence for synthetic
+[2026-12-11 02:35:31,770] INFO   : calculate KDEs of distinct categories per sequence for training
+[2026-12-11 02:35:31,771] INFO   : calculate numeric univariate kdes
+[2026-12-11 02:35:31,866] INFO   : store KDEs of distinct categories per sequence for training
+[2026-12-11 02:35:31,891] INFO   : calculate KDEs of distinct categories per sequence for synthetic
+[2026-12-11 02:35:31,891] INFO   : calculate numeric univariate kdes
+[2026-12-11 02:35:31,949] INFO   : calculate counts of binned distinct categories per sequence for training
+[2026-12-11 02:35:31,949] INFO   : calculate categorical univariate counts
+[2026-12-11 02:35:31,955] INFO   : store counts of binned distinct categories per sequence for training
+[2026-12-11 02:35:31,979] INFO   : calculate counts of binned distinct categories per sequence for synthetic
+[2026-12-11 02:35:31,979] INFO   : calculate categorical univariate counts
+[2026-12-11 02:35:31,985] INFO   : calculate distinct categories per sequence accuracy
+[2026-12-11 02:35:32,022] INFO   : store distinct categories per sequence accuracy
+[2026-12-11 02:35:32,025] INFO   : make and store distinct categories per sequence plots
+[2026-12-11 02:35:32,077] INFO   : report similarity
+[2026-12-11 02:35:32,077] INFO   : calculate centroid similarities
+[2026-12-11 02:35:32,079] INFO   : calculated cosine similarity for trn and hol: 0.9995865
+[2026-12-11 02:35:32,079] INFO   : calculated cosine similarity for trn and syn: 0.9902364
+[2026-12-11 02:35:32,079] INFO   : calculate discriminator AUC
+[2026-12-11 02:35:33,113] INFO   : auc_scores=[0.5686, 0.5542, 0.575, 0.5679, 0.5913, 0.5578, 0.5782, 0.5906, 0.5479, 0.5848]
+[2026-12-11 02:35:33,113] INFO   : calculated AUC for trn and hol: 57.2% in 1.03 seconds
+[2026-12-11 02:35:34,292] INFO   : auc_scores=[0.7169, 0.7274, 0.7148, 0.7457, 0.7406, 0.7302, 0.717, 0.7244, 0.7313, 0.7455]
+[2026-12-11 02:35:34,292] INFO   : calculated AUC for trn and syn: 72.9% in 1.18 seconds
+[2026-12-11 02:35:34,292] INFO   : plot and store PCA similarity contours
+[2026-12-11 02:35:38,063] INFO   : calculate and plot distances
+[2026-12-11 02:35:38,063] INFO   : calculate distances
+[2026-12-11 02:35:38,585] INFO   : calculated DCRs for data.shape=(15527, 18) and query.shape=(15527, 18) in 0.51s
+[2026-12-11 02:35:39,163] INFO   : calculated DCRs for data.shape=(15527, 18) and query.shape=(15527, 18) in 0.58s
+[2026-12-11 02:35:39,694] INFO   : calculated DCRs for data.shape=(15527, 18) and query.shape=(15527, 18) in 0.53s
+[2026-12-11 02:35:39,695] INFO   : DCR Share: 46.9%, NNDR Ratio: 1.261 - ALL columns
+[2026-12-11 02:35:39,882] INFO   : calculated DCRs for data.shape=(15527, 10) and query.shape=(15527, 10) in 0.19s
+[2026-12-11 02:35:40,096] INFO   : calculated DCRs for data.shape=(15527, 10) and query.shape=(15527, 10) in 0.21s
+[2026-12-11 02:35:40,279] INFO   : calculated DCRs for data.shape=(15527, 10) and query.shape=(15527, 10) in 0.18s
+[2026-12-11 02:35:40,281] INFO   : DCR Share: 46.3%, NNDR Ratio: 0.918 - 10 columns [[0, 1, 3, 4, 5, 6, 7, 8, 14, 15]]
+[2026-12-11 02:35:40,313] INFO   : calculated DCRs for data.shape=(15527, 4) and query.shape=(15527, 4) in 0.03s
+[2026-12-11 02:35:40,335] INFO   : calculated DCRs for data.shape=(15527, 4) and query.shape=(15527, 4) in 0.02s
+[2026-12-11 02:35:40,357] INFO   : calculated DCRs for data.shape=(15527, 4) and query.shape=(15527, 4) in 0.02s
+[2026-12-11 02:35:40,358] INFO   : DCR Share: 49.8%, NNDR Ratio: 1.325 - 4 columns [[2, 9, 16, 17]]
+[2026-12-11 02:35:40,380] INFO   : calculated DCRs for data.shape=(15527, 4) and query.shape=(15527, 4) in 0.02s
+[2026-12-11 02:35:40,402] INFO   : calculated DCRs for data.shape=(15527, 4) and query.shape=(15527, 4) in 0.02s
+[2026-12-11 02:35:40,427] INFO   : calculated DCRs for data.shape=(15527, 4) and query.shape=(15527, 4) in 0.02s
+[2026-12-11 02:35:40,428] INFO   : DCR Share: 49.0%, NNDR Ratio: 1.225 - 4 columns [[10, 11, 12, 13]]
+[2026-12-11 02:35:40,463] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.03s
+[2026-12-11 02:35:40,498] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.03s
+[2026-12-11 02:35:40,536] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.04s
+[2026-12-11 02:35:40,538] INFO   : DCR Share: 49.4%, NNDR Ratio: 1.771 - 6 columns [[16, 4, 17, 9, 13, 10]]
+[2026-12-11 02:35:40,633] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.09s
+[2026-12-11 02:35:40,732] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.10s
+[2026-12-11 02:35:40,830] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.10s
+[2026-12-11 02:35:40,831] INFO   : DCR Share: 49.9%, NNDR Ratio: 3.076 - 6 columns [[8, 6, 2, 11, 15, 3]]
+[2026-12-11 02:35:40,896] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.07s
+[2026-12-11 02:35:40,988] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.09s
+[2026-12-11 02:35:41,085] INFO   : calculated DCRs for data.shape=(15527, 6) and query.shape=(15527, 6) in 0.10s
+[2026-12-11 02:35:41,088] INFO   : DCR Share: 49.6%, NNDR Ratio: 1.726 - 6 columns [[12, 14, 5, 7, 0, 1]]
+[2026-12-11 02:35:41,088] INFO   : DCR Share: 49.9%, NNDR Ratio: 3.076 - FINAL
+[2026-12-11 02:35:41,088] INFO   : plot and store distances
+[2026-12-11 02:35:41,115] INFO   : calculate metrics
+[2026-12-11 02:35:41,190] INFO   : report stored at /tmp/steering_validate.html
+{'arm': 'tabpfn[all] steering=none prior_match=True T=None', 'seed': 42, 'auc': np.float64(0.8590228750000001), 'accuracy': 0.8915523, 'dcr_share': 0.499, 'nndr_ratio': 3.075706925522195, 'privacy_ok': True, 'tabpfn': np.float64(0.9628525937500001)}
+wall 1260.06s
+exit=0
